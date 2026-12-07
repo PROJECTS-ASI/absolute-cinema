@@ -18,7 +18,7 @@
   justify-content: space-between;
   background:
     linear-gradient(180deg, rgba(15,17,20,.1) 30%, rgba(15,17,20,.92) 100%),
-    url('../img/auth-poster.png') center / cover no-repeat,
+    url('../img/avengers.jpg') center / cover no-repeat,
     #0d1524;
 }
 .auth-poster__kicker {
