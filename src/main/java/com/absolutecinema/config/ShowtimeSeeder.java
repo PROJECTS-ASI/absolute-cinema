@@ -36,20 +36,24 @@ public class ShowtimeSeeder implements CommandLineRunner {
     private static final BigDecimal PRICE = new BigDecimal("9.00");
     // Demo only: about 1 of every 8 seats starts as SOLD so the map looks realistic.
     // Set to 0 to disable.
-    private static final int DEMO_SOLD_MODULO = 8;
+    private static final int DEMO_SOLD_MODULO = 0;
 
     private static final Set<DayOfWeek> ALL_DAYS = EnumSet.allOf(DayOfWeek.class);
-    private static final Set<DayOfWeek> WEEKEND =
-            EnumSet.of(DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY);
+    // 4 funciones por día: desde las 2 pm, con saltos de 3 horas
+    private static final List<String> TIMES = List.of("14:00", "17:00", "20:00", "23:00");
 
     private record Slot(String movieTitle, String roomName, List<String> times, Set<DayOfWeek> days) { }
 
     // ===== EDIT HERE: schedule (movie, room, start times, days of the week) =====
     private static final List<Slot> SCHEDULE = List.of(
-        new Slot("El último horizonte",   "Sala 01", List.of("17:15", "20:30", "22:45"), ALL_DAYS),
-        new Slot("Después de medianoche", "Sala 02", List.of("16:30", "19:15", "21:45"), ALL_DAYS),
-        new Slot("Donde empieza el mar",  "Sala 03", List.of("15:45", "18:30", "21:00"), ALL_DAYS),
-        new Slot("El eco del bosque",     "Sala 04", List.of("17:00", "19:45", "22:15"), WEEKEND)
+        new Slot("El origen",          "Sala 01", TIMES, ALL_DAYS),
+        new Slot("Oppenheimer",        "Sala 02", TIMES, ALL_DAYS),
+        new Slot("Duna: Parte tres",   "Sala 03", TIMES, ALL_DAYS),
+        new Slot("Avengers: Doomsday", "Sala 04", TIMES, ALL_DAYS),
+        new Slot("El gran truco",      "Sala 05", TIMES, ALL_DAYS),
+        new Slot("Tenet",              "Sala 06", TIMES, ALL_DAYS),
+        new Slot("La Odisea",          "Sala 07", TIMES, ALL_DAYS),
+        new Slot("Los infiltrados",    "Sala 08", TIMES, ALL_DAYS)
     );
 
     private final MovieRepository movieRepository;
@@ -108,8 +112,7 @@ public class ShowtimeSeeder implements CommandLineRunner {
                 ShowtimeSeat ss = new ShowtimeSeat();
                 ss.setShowtime(st);
                 ss.setSeat(seat);
-                boolean sold = DEMO_SOLD_MODULO > 0
-                        && (seat.getId() + st.getId()) % DEMO_SOLD_MODULO == 0;
+                boolean sold = DEMO_SOLD_MODULO > 0;
                 ss.setStatus(sold ? SeatStatus.SOLD : SeatStatus.AVAILABLE);
                 rows.add(ss);
             }
