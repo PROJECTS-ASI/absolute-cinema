@@ -22,7 +22,10 @@ public class DataSeeder implements CommandLineRunner {
 
     private static final int ROWS = 8;
     private static final int COLUMNS = 12;
-    private static final String[] ROOMS = {"Sala 01", "Sala 02", "Sala 03", "Sala 04"};
+    private static final String[] ROOMS = {
+        "Sala 01", "Sala 02", "Sala 03", "Sala 04",
+        "Sala 05", "Sala 06", "Sala 07", "Sala 08"
+    };
 
     private final MovieRepository movieRepository;
     private final RoomRepository roomRepository;
@@ -43,23 +46,46 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     private void seedMovies() {
-        movie("El último horizonte",
-              "Una astronauta recibe una señal desde el límite del universo. "
-              + "Para volver a casa, tendrá que descubrir qué queda al otro lado del silencio.",
-              118, "+12", "Ciencia ficción · Aventura", "Clara Vidal", "Elena Sol, Marcos Rey",
-              "/img/posters/ultimo-horizonte.png");
-        movie("Después de medianoche",
-              "Una noche, una ciudad y un secreto que nadie quiere contar.",
-              106, "+16", "Thriller · Suspense", "Por definir", "Por definir",
-              "/img/posters/despues-de-medianoche.png");
-        movie("Donde empieza el mar",
-              "Dos desconocidos se cruzan en un acantilado y nada vuelve a ser igual.",
-              102, "+7", "Drama · Romance", "Por definir", "Por definir",
-              "/img/posters/donde-empieza-el-mar.png");
-        movie("El eco del bosque",
-              "Una cabaña aislada guarda algo más que silencio.",
-              112, "+12", "Misterio · Drama", "Por definir", "Por definir",
-              "/img/posters/eco-del-bosque.png");
+        movie("El origen",
+              "Un ladrón especializado en infiltrarse en los sueños recibe la misión de implantar una idea en la mente de una persona.",
+              148, "PG-13", "Ciencia ficción · Acción · Suspenso · Misterio", "Christopher Nolan",
+              "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page, Tom Hardy, Ken Watanabe, Marion Cotillard, Cillian Murphy, Michael Caine",
+              "/img/posters/origen.jpg");
+        movie("Oppenheimer",
+              "Narra la vida del físico J. Robert Oppenheimer y su participación en el desarrollo de la primera bomba atómica durante la Segunda Guerra Mundial.",
+              180, "R", "Drama · Biografía · Historia · Suspenso", "Christopher Nolan",
+              "Cillian Murphy, Emily Blunt, Robert Downey Jr., Matt Damon, Florence Pugh, Josh Hartnett, Rami Malek, Kenneth Branagh",
+              "/img/posters/oppenheimer.jpg");
+        movie("Duna: Parte tres",
+              "Paul Atreides enfrenta las consecuencias de su gobierno como emperador mientras surgen conspiraciones y amenazas contra su poder.",
+              150, "+15", "Ciencia ficción · Aventura · Acción · Fantasía", "Denis Villeneuve",
+              "Timothée Chalamet, Zendaya, Rebecca Ferguson, Florence Pugh, Anya Taylor-Joy, Jason Momoa, Javier Bardem, Robert Pattinson",
+              "/img/posters/dune.jpg");
+        movie("Avengers: Doomsday",
+              "Los héroes de distintos universos deberán unir fuerzas para enfrentar una amenaza que pone en peligro su existencia.",
+              150, "PG-13", "Acción · Aventura · Ciencia ficción · Superhéroes", "Anthony Russo, Joe Russo",
+              "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Vanessa Kirby, Anthony Mackie, Paul Rudd, Florence Pugh",
+              "/img/posters/avengers.jpg");
+        movie("El gran truco",
+              "Dos ilusionistas rivales llevan su competencia al extremo, obsesionándose con descubrir los secretos de los trucos del otro.",
+              130, "PG-13", "Drama · Misterio · Suspenso · Ciencia ficción", "Christopher Nolan",
+              "Hugh Jackman, Christian Bale, Michael Caine, Scarlett Johansson, Rebecca Hall, Piper Perabo, Andy Serkis, David Bowie",
+              "/img/posters/truco.jpg");
+        movie("Tenet",
+              "Un agente secreto utiliza una tecnología que invierte el flujo del tiempo para evitar una catástrofe mundial.",
+              150, "PG-13", "Acción · Ciencia ficción · Suspenso · Espionaje", "Christopher Nolan",
+              "John David Washington, Robert Pattinson, Elizabeth Debicki, Kenneth Branagh, Dimple Kapadia, Michael Caine, Aaron Taylor-Johnson",
+              "/img/posters/tenet.jpg");
+        movie("La Odisea",
+              "Odiseo emprende un peligroso viaje de regreso a Ítaca después de la guerra de Troya, enfrentándose a criaturas y fuerzas mitológicas.",
+              172, "R", "Aventura · Acción · Fantasía", "Christopher Nolan",
+              "Matt Damon, Tom Holland, Anne Hathaway, Robert Pattinson, Zendaya, Charlize Theron, Lupita Nyong'o, Jon Bernthal",
+              "/img/posters/odisea.jpg");
+        movie("Los infiltrados",
+              "Un policía encubierto y un infiltrado de una organización criminal intentan descubrir sus respectivas identidades.",
+              151, "R", "Crimen · Drama · Suspenso · Thriller policial", "Martin Scorsese",
+              "Leonardo DiCaprio, Matt Damon, Jack Nicholson, Mark Wahlberg, Martin Sheen, Ray Winstone, Vera Farmiga, Alec Baldwin",
+              "/img/posters/infiltrados.jpg");
     }
 
     private void movie(String title, String synopsis, int minutes, String rating,
