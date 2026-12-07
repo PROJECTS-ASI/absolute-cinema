@@ -97,8 +97,7 @@
                         <span class="history-status"
 						        th:text="${payment.status.name() == 'APPROVED' ? 'APROBADO'
 						                 : payment.status.name() == 'REJECTED' ? 'RECHAZADO'
-				                         : 'Pendiente'}">
-	        	                         APROBADO
+				                         : 'PENDIENTE'}">
                         </span>
                     </div>
 
@@ -108,21 +107,19 @@
                             <strong th:text="${payment.method == T(com.absolutecinema.payment.PaymentMethod).CARD
                                 ? 'Tarjeta'
                                 : 'Importe manual'}">
-                                Tarjeta
                             </strong>
                         </div>
 
                         <div class="history-field">
                             <span>Importe</span>
                             <strong th:text="${'S/ ' + #numbers.formatDecimal(payment.amount, 1, 2)}">
-                                S/ 40.00
                             </strong>
                         </div>
 
                         <div class="history-field"
                              th:if="${payment.cardBrand != null}">
                             <span>Marca de tarjeta</span>
-                            <strong th:text="${payment.cardBrand}">VISA</strong>
+                            <strong th:text="${payment.cardBrand}"></strong>
                         </div>
 
                         <div class="history-field">
@@ -130,7 +127,6 @@
                             <strong th:text="${payment.createdAt != null
                                 ? #temporals.format(payment.createdAt, 'dd/MM/yyyy HH:mm')
                                 : 'No disponible'}">
-                                30/10/2026
                             </strong>
                         </div>
                     </div>

@@ -47,10 +47,12 @@
                         <h3 th:text="${purchase.code}">ABC-000</h3>
                     </div>
 
-                    <span class="history-status"
-                          th:text="${purchase.bookingStatus}">
-                        CONFIRMED
-                    </span>
+					<span class="history-status" th:text="${purchase.bookingStatus.name() == 'CONFIRMED' ? 'CONFIRMADA'
+		                : purchase.bookingStatus.name() == 'PENDING' ? 'PENDIENTE'
+		                : purchase.bookingStatus.name() == 'EXPIRED' ? 'VENCIDA'
+                        : 'Incompleta'}">
+		                CONFIRMADA
+		            </span>
                 </div>
 
                 <div class="history-item__content">
@@ -65,7 +67,6 @@
                         <strong th:text="${purchase.showtimeDate != null
                             ? #temporals.format(purchase.showtimeDate, 'dd/MM/yyyy HH:mm')
                             : 'No disponible'}">
-                            30/10/2026
                         </strong>
                     </div>
 
@@ -74,7 +75,6 @@
                         <strong th:text="${#strings.isEmpty(purchase.seats)
                             ? 'No disponibles'
                             : purchase.seats}">
-                            A1, A2
                         </strong>
                     </div>
 
@@ -83,16 +83,14 @@
                         <strong th:text="${purchase.purchaseDate != null
                             ? #temporals.format(purchase.purchaseDate, 'dd/MM/yyyy HH:mm')
                             : 'No disponible'}">
-                            30/10/2026
                         </strong>
                     </div>
 
                     <div class="history-field">
                         <span>Estado del pago</span>
                         <strong th:text="${purchase.paymentStatus != null
-                            ? purchase.paymentStatus
+                            ? 'APROBADO'
                             : 'Sin registro'}">
-                            APPROVED
                         </strong>
                     </div>
 
@@ -100,7 +98,6 @@
                         <span>Importe total</span>
                         <strong class="history-total"
                                 th:text="${'S/ ' + #numbers.formatDecimal(purchase.total, 1, 2)}">
-                            S/ 40.00
                         </strong>
                     </div>
 
